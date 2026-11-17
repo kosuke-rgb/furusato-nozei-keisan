@@ -212,7 +212,7 @@ tr.total td { font-weight: 700; }
 tr.total { background: var(--best-bg); }
 
 .ref-table { overflow-x: auto; }
-.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
+.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 0; }
 .ref-table th, .ref-table td { padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; }
 .ref-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
 .ref-table tr.highlight td { background: var(--best-bg); font-weight: 700; }
@@ -301,6 +301,15 @@ footer.site-footer a { color: var(--accent); }
 .related-tools a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .related-tools a:hover { text-decoration: underline; }
 .related-tools li p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+/* スマホで表が画面からはみ出さないように（2026-11-17） */
+@media (max-width: 600px) {
+  .ref-table table { font-size: 0.8rem; }
+  .ref-table th, .ref-table td { padding: 0.45rem 0.3rem; }
+  .ref-table th, .ref-table td:first-child { white-space: normal; }
+  .ref-table td.nw { white-space: nowrap; }
+  .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
+  .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
+}
 </style>
 </head>
 <body>
@@ -379,22 +388,22 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>年収</th><th class="num">独身・共働き</th><th class="num">夫婦</th><th class="num">共働き＋子1人（高校生）</th><th class="num">夫婦＋子1人（高校生）</th><th class="num">夫婦＋子1人（大学生）</th></tr></thead>
         <tbody>
-          <tr><td>150万円</td><td class="num">3,000円</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-          <tr><td>200万円</td><td class="num">13,000円</td><td class="num">5,000円</td><td class="num">5,000円</td><td class="num">—</td><td class="num">—</td></tr>
-          <tr><td>250万円</td><td class="num">21,000円</td><td class="num">12,000円</td><td class="num">12,000円</td><td class="num">4,000円</td><td class="num">—</td></tr>
-          <tr><td>300万円</td><td class="num">28,000円</td><td class="num">19,000円</td><td class="num">19,000円</td><td class="num">11,000円</td><td class="num">6,000円</td></tr>
-          <tr><td>350万円</td><td class="num">34,000円</td><td class="num">26,000円</td><td class="num">26,000円</td><td class="num">18,000円</td><td class="num">13,000円</td></tr>
-          <tr><td>400万円</td><td class="num">42,000円</td><td class="num">33,000円</td><td class="num">33,000円</td><td class="num">25,000円</td><td class="num">21,000円</td></tr>
-          <tr><td>450万円</td><td class="num">49,000円</td><td class="num">41,000円</td><td class="num">41,000円</td><td class="num">33,000円</td><td class="num">28,000円</td></tr>
-          <tr><td>500万円</td><td class="num">57,000円</td><td class="num">49,000円</td><td class="num">49,000円</td><td class="num">40,000円</td><td class="num">36,000円</td></tr>
-          <tr><td>550万円</td><td class="num">69,000円</td><td class="num">57,000円</td><td class="num">57,000円</td><td class="num">48,000円</td><td class="num">44,000円</td></tr>
-          <tr><td>600万円</td><td class="num">77,000円</td><td class="num">69,000円</td><td class="num">69,000円</td><td class="num">57,000円</td><td class="num">54,000円</td></tr>
-          <tr><td>650万円</td><td class="num">85,000円</td><td class="num">77,000円</td><td class="num">77,000円</td><td class="num">68,000円</td><td class="num">62,000円</td></tr>
-          <tr><td>700万円</td><td class="num">108,000円</td><td class="num">86,000円</td><td class="num">86,000円</td><td class="num">78,000円</td><td class="num">75,000円</td></tr>
-          <tr><td>800万円</td><td class="num">129,000円</td><td class="num">120,000円</td><td class="num">120,000円</td><td class="num">110,000円</td><td class="num">93,000円</td></tr>
-          <tr><td>900万円</td><td class="num">152,000円</td><td class="num">143,000円</td><td class="num">143,000円</td><td class="num">133,000円</td><td class="num">130,000円</td></tr>
-          <tr><td>1,000万円</td><td class="num">177,000円</td><td class="num">167,000円</td><td class="num">167,000円</td><td class="num">158,000円</td><td class="num">154,000円</td></tr>
-          <tr><td>1,200万円</td><td class="num">236,000円</td><td class="num">236,000円</td><td class="num">226,000円</td><td class="num">226,000円</td><td class="num">222,000円</td></tr>
+          <tr><td>150万円</td><td class="num nw">3,000円</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>200万円</td><td class="num nw">13,000円</td><td class="num nw">5,000円</td><td class="num nw">5,000円</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>250万円</td><td class="num nw">21,000円</td><td class="num nw">12,000円</td><td class="num nw">12,000円</td><td class="num nw">4,000円</td><td class="num">—</td></tr>
+          <tr><td>300万円</td><td class="num nw">28,000円</td><td class="num nw">19,000円</td><td class="num nw">19,000円</td><td class="num nw">11,000円</td><td class="num nw">6,000円</td></tr>
+          <tr><td>350万円</td><td class="num nw">34,000円</td><td class="num nw">26,000円</td><td class="num nw">26,000円</td><td class="num nw">18,000円</td><td class="num nw">13,000円</td></tr>
+          <tr><td>400万円</td><td class="num nw">42,000円</td><td class="num nw">33,000円</td><td class="num nw">33,000円</td><td class="num nw">25,000円</td><td class="num nw">21,000円</td></tr>
+          <tr><td>450万円</td><td class="num nw">49,000円</td><td class="num nw">41,000円</td><td class="num nw">41,000円</td><td class="num nw">33,000円</td><td class="num nw">28,000円</td></tr>
+          <tr><td>500万円</td><td class="num nw">57,000円</td><td class="num nw">49,000円</td><td class="num nw">49,000円</td><td class="num nw">40,000円</td><td class="num nw">36,000円</td></tr>
+          <tr><td>550万円</td><td class="num nw">69,000円</td><td class="num nw">57,000円</td><td class="num nw">57,000円</td><td class="num nw">48,000円</td><td class="num nw">44,000円</td></tr>
+          <tr><td>600万円</td><td class="num nw">77,000円</td><td class="num nw">69,000円</td><td class="num nw">69,000円</td><td class="num nw">57,000円</td><td class="num nw">54,000円</td></tr>
+          <tr><td>650万円</td><td class="num nw">85,000円</td><td class="num nw">77,000円</td><td class="num nw">77,000円</td><td class="num nw">68,000円</td><td class="num nw">62,000円</td></tr>
+          <tr><td>700万円</td><td class="num nw">108,000円</td><td class="num nw">86,000円</td><td class="num nw">86,000円</td><td class="num nw">78,000円</td><td class="num nw">75,000円</td></tr>
+          <tr><td>800万円</td><td class="num nw">129,000円</td><td class="num nw">120,000円</td><td class="num nw">120,000円</td><td class="num nw">110,000円</td><td class="num nw">93,000円</td></tr>
+          <tr><td>900万円</td><td class="num nw">152,000円</td><td class="num nw">143,000円</td><td class="num nw">143,000円</td><td class="num nw">133,000円</td><td class="num nw">130,000円</td></tr>
+          <tr><td>1,000万円</td><td class="num nw">177,000円</td><td class="num nw">167,000円</td><td class="num nw">167,000円</td><td class="num nw">158,000円</td><td class="num nw">154,000円</td></tr>
+          <tr><td>1,200万円</td><td class="num nw">236,000円</td><td class="num nw">236,000円</td><td class="num nw">226,000円</td><td class="num nw">226,000円</td><td class="num nw">222,000円</td></tr>
         </tbody>
       </table>
     </div>
@@ -408,12 +417,12 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>年収（独身）</th><th class="num">改正前の条件</th><th class="num">令和8年分</th><th class="num">差</th></tr></thead>
         <tbody>
-          <tr><td>400万円</td><td class="num">42,000円</td><td class="num">42,000円</td><td class="num">変わらない</td></tr>
-          <tr><td>450万円</td><td class="num">52,000円</td><td class="num">49,000円</td><td class="num">−3,000円</td></tr>
-          <tr><td>500万円</td><td class="num">61,000円</td><td class="num">57,000円</td><td class="num">−4,000円</td></tr>
-          <tr><td>550万円</td><td class="num">69,000円</td><td class="num">69,000円</td><td class="num">変わらない</td></tr>
-          <tr><td>600万円</td><td class="num">77,000円</td><td class="num">77,000円</td><td class="num">変わらない</td></tr>
-          <tr><td>700万円</td><td class="num">108,000円</td><td class="num">108,000円</td><td class="num">変わらない</td></tr>
+          <tr><td>400万円</td><td class="num nw">42,000円</td><td class="num nw">42,000円</td><td class="num">変わらない</td></tr>
+          <tr><td>450万円</td><td class="num nw">52,000円</td><td class="num nw">49,000円</td><td class="num nw">−3,000円</td></tr>
+          <tr><td>500万円</td><td class="num nw">61,000円</td><td class="num nw">57,000円</td><td class="num nw">−4,000円</td></tr>
+          <tr><td>550万円</td><td class="num nw">69,000円</td><td class="num nw">69,000円</td><td class="num">変わらない</td></tr>
+          <tr><td>600万円</td><td class="num nw">77,000円</td><td class="num nw">77,000円</td><td class="num">変わらない</td></tr>
+          <tr><td>700万円</td><td class="num nw">108,000円</td><td class="num nw">108,000円</td><td class="num">変わらない</td></tr>
         </tbody>
       </table>
     </div>
@@ -426,7 +435,7 @@ footer.site-footer a { color: var(--accent); }
     <div class="ref-table">
       <table>
         <tbody>
-          <tr><td>235,500円 × 20% ÷（90% − 5% × 1.021）＋ 2,000円</td><td class="num">約57,000円</td></tr>
+          <tr><td>235,500円 × 20% ÷（90% − 5% × 1.021）＋ 2,000円</td><td class="num nw">約57,000円</td></tr>
         </tbody>
       </table>
     </div>
@@ -475,8 +484,8 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <tbody>
           <tr><td>計算式</td><td>住民税の所得割額 × 20% ÷（90% − 所得税率 × 1.021）＋ 2,000円</td></tr>
-          <tr><td>例: 所得割額20万円・所得税率10%</td><td class="num">約52,000円</td></tr>
-          <tr><td>例: 所得割額15万円・所得税率5%</td><td class="num">約37,000円</td></tr>
+          <tr><td>例: 所得割額20万円・所得税率10%</td><td class="num nw">約52,000円</td></tr>
+          <tr><td>例: 所得割額15万円・所得税率5%</td><td class="num nw">約37,000円</td></tr>
         </tbody>
       </table>
     </div>
