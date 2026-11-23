@@ -310,6 +310,17 @@ footer.site-footer a { color: var(--accent); }
   .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
   .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
 }
+/* スマホでは横長の早見表をカード表示に（2026-11-23） */
+@media (max-width: 600px) {
+  .ref-table table.stack, .ref-table table.stack tbody, .ref-table table.stack tr, .ref-table table.stack td { display: block; width: auto; }
+  .ref-table table.stack thead { display: none; }
+  .ref-table table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 0.6rem; padding: 0.35rem 0.7rem; }
+  .ref-table table.stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; border: 0; padding: 0.22rem 0; text-align: right; position: static; box-shadow: none; min-width: 0; background: none; font-size: 0.86rem; white-space: normal; }
+  .ref-table table.stack td > span { text-align: right; white-space: nowrap; }
+  .ref-table table.stack td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; flex: 1 1 auto; }
+  .ref-table table.stack td:first-child { display: block; text-align: left; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin-bottom: 0.2rem; }
+  .ref-table table.stack td:first-child::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -385,25 +396,25 @@ footer.site-footer a { color: var(--accent); }
     <h2>年収・家族構成別の上限額 早見表（年収150万〜1,200万円・令和8年分）</h2>
     <p>本ツールと同じ計算方法で、社会保険料を年収の15%として計算した目安です。「夫婦」は配偶者控除の対象になる配偶者がいる場合、「共働き」は配偶者に収入があり扶養に入っていない場合です。</p>
     <div class="ref-table" style="overflow-x:auto">
-      <table>
+      <table class="stack">
         <thead><tr><th>年収</th><th class="num">独身・共働き</th><th class="num">夫婦</th><th class="num">共働き＋子1人（高校生）</th><th class="num">夫婦＋子1人（高校生）</th><th class="num">夫婦＋子1人（大学生）</th></tr></thead>
         <tbody>
-          <tr><td>150万円</td><td class="num nw">3,000円</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-          <tr><td>200万円</td><td class="num nw">13,000円</td><td class="num nw">5,000円</td><td class="num nw">5,000円</td><td class="num">—</td><td class="num">—</td></tr>
-          <tr><td>250万円</td><td class="num nw">21,000円</td><td class="num nw">12,000円</td><td class="num nw">12,000円</td><td class="num nw">4,000円</td><td class="num">—</td></tr>
-          <tr><td>300万円</td><td class="num nw">28,000円</td><td class="num nw">19,000円</td><td class="num nw">19,000円</td><td class="num nw">11,000円</td><td class="num nw">6,000円</td></tr>
-          <tr><td>350万円</td><td class="num nw">34,000円</td><td class="num nw">26,000円</td><td class="num nw">26,000円</td><td class="num nw">18,000円</td><td class="num nw">13,000円</td></tr>
-          <tr><td>400万円</td><td class="num nw">42,000円</td><td class="num nw">33,000円</td><td class="num nw">33,000円</td><td class="num nw">25,000円</td><td class="num nw">21,000円</td></tr>
-          <tr><td>450万円</td><td class="num nw">49,000円</td><td class="num nw">41,000円</td><td class="num nw">41,000円</td><td class="num nw">33,000円</td><td class="num nw">28,000円</td></tr>
-          <tr><td>500万円</td><td class="num nw">57,000円</td><td class="num nw">49,000円</td><td class="num nw">49,000円</td><td class="num nw">40,000円</td><td class="num nw">36,000円</td></tr>
-          <tr><td>550万円</td><td class="num nw">69,000円</td><td class="num nw">57,000円</td><td class="num nw">57,000円</td><td class="num nw">48,000円</td><td class="num nw">44,000円</td></tr>
-          <tr><td>600万円</td><td class="num nw">77,000円</td><td class="num nw">69,000円</td><td class="num nw">69,000円</td><td class="num nw">57,000円</td><td class="num nw">54,000円</td></tr>
-          <tr><td>650万円</td><td class="num nw">85,000円</td><td class="num nw">77,000円</td><td class="num nw">77,000円</td><td class="num nw">68,000円</td><td class="num nw">62,000円</td></tr>
-          <tr><td>700万円</td><td class="num nw">108,000円</td><td class="num nw">86,000円</td><td class="num nw">86,000円</td><td class="num nw">78,000円</td><td class="num nw">75,000円</td></tr>
-          <tr><td>800万円</td><td class="num nw">129,000円</td><td class="num nw">120,000円</td><td class="num nw">120,000円</td><td class="num nw">110,000円</td><td class="num nw">93,000円</td></tr>
-          <tr><td>900万円</td><td class="num nw">152,000円</td><td class="num nw">143,000円</td><td class="num nw">143,000円</td><td class="num nw">133,000円</td><td class="num nw">130,000円</td></tr>
-          <tr><td>1,000万円</td><td class="num nw">177,000円</td><td class="num nw">167,000円</td><td class="num nw">167,000円</td><td class="num nw">158,000円</td><td class="num nw">154,000円</td></tr>
-          <tr><td>1,200万円</td><td class="num nw">236,000円</td><td class="num nw">236,000円</td><td class="num nw">226,000円</td><td class="num nw">226,000円</td><td class="num nw">222,000円</td></tr>
+          <tr><td data-label="年収">150万円</td><td class="num nw" data-label="独身・共働き"><span>3,000円</span></td><td class="num" data-label="夫婦"><span>—</span></td><td class="num" data-label="共働き＋子1人（高校生）"><span>—</span></td><td class="num" data-label="夫婦＋子1人（高校生）"><span>—</span></td><td class="num" data-label="夫婦＋子1人（大学生）"><span>—</span></td></tr>
+          <tr><td data-label="年収">200万円</td><td class="num nw" data-label="独身・共働き"><span>13,000円</span></td><td class="num nw" data-label="夫婦"><span>5,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>5,000円</span></td><td class="num" data-label="夫婦＋子1人（高校生）"><span>—</span></td><td class="num" data-label="夫婦＋子1人（大学生）"><span>—</span></td></tr>
+          <tr><td data-label="年収">250万円</td><td class="num nw" data-label="独身・共働き"><span>21,000円</span></td><td class="num nw" data-label="夫婦"><span>12,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>12,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>4,000円</span></td><td class="num" data-label="夫婦＋子1人（大学生）"><span>—</span></td></tr>
+          <tr><td data-label="年収">300万円</td><td class="num nw" data-label="独身・共働き"><span>28,000円</span></td><td class="num nw" data-label="夫婦"><span>19,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>19,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>11,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>6,000円</span></td></tr>
+          <tr><td data-label="年収">350万円</td><td class="num nw" data-label="独身・共働き"><span>34,000円</span></td><td class="num nw" data-label="夫婦"><span>26,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>26,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>18,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>13,000円</span></td></tr>
+          <tr><td data-label="年収">400万円</td><td class="num nw" data-label="独身・共働き"><span>42,000円</span></td><td class="num nw" data-label="夫婦"><span>33,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>33,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>25,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>21,000円</span></td></tr>
+          <tr><td data-label="年収">450万円</td><td class="num nw" data-label="独身・共働き"><span>49,000円</span></td><td class="num nw" data-label="夫婦"><span>41,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>41,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>33,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>28,000円</span></td></tr>
+          <tr><td data-label="年収">500万円</td><td class="num nw" data-label="独身・共働き"><span>57,000円</span></td><td class="num nw" data-label="夫婦"><span>49,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>49,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>40,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>36,000円</span></td></tr>
+          <tr><td data-label="年収">550万円</td><td class="num nw" data-label="独身・共働き"><span>69,000円</span></td><td class="num nw" data-label="夫婦"><span>57,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>57,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>48,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>44,000円</span></td></tr>
+          <tr><td data-label="年収">600万円</td><td class="num nw" data-label="独身・共働き"><span>77,000円</span></td><td class="num nw" data-label="夫婦"><span>69,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>69,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>57,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>54,000円</span></td></tr>
+          <tr><td data-label="年収">650万円</td><td class="num nw" data-label="独身・共働き"><span>85,000円</span></td><td class="num nw" data-label="夫婦"><span>77,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>77,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>68,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>62,000円</span></td></tr>
+          <tr><td data-label="年収">700万円</td><td class="num nw" data-label="独身・共働き"><span>108,000円</span></td><td class="num nw" data-label="夫婦"><span>86,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>86,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>78,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>75,000円</span></td></tr>
+          <tr><td data-label="年収">800万円</td><td class="num nw" data-label="独身・共働き"><span>129,000円</span></td><td class="num nw" data-label="夫婦"><span>120,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>120,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>110,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>93,000円</span></td></tr>
+          <tr><td data-label="年収">900万円</td><td class="num nw" data-label="独身・共働き"><span>152,000円</span></td><td class="num nw" data-label="夫婦"><span>143,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>143,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>133,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>130,000円</span></td></tr>
+          <tr><td data-label="年収">1,000万円</td><td class="num nw" data-label="独身・共働き"><span>177,000円</span></td><td class="num nw" data-label="夫婦"><span>167,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>167,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>158,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>154,000円</span></td></tr>
+          <tr><td data-label="年収">1,200万円</td><td class="num nw" data-label="独身・共働き"><span>236,000円</span></td><td class="num nw" data-label="夫婦"><span>236,000円</span></td><td class="num nw" data-label="共働き＋子1人（高校生）"><span>226,000円</span></td><td class="num nw" data-label="夫婦＋子1人（高校生）"><span>226,000円</span></td><td class="num nw" data-label="夫婦＋子1人（大学生）"><span>222,000円</span></td></tr>
         </tbody>
       </table>
     </div>
