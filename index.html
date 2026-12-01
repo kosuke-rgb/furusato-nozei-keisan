@@ -339,6 +339,7 @@ footer.site-footer a { color: var(--accent); }
 
   <section>
     <h2>上限額を計算</h2>
+    <p class="disclaimer" id="prefillNote" hidden style="margin-top:0">前のページで入力した金額を引き継ぎました。扶養親族やiDeCo・生命保険料控除などがあれば、下で追加・修正してください。</p>
     <div class="field-row">
       <div class="field">
         <label for="income">年収（給与の額面・円）</label>
@@ -811,6 +812,25 @@ footer.site-footer a { color: var(--accent); }
 
   [incomeInput, socialInput, generalInput, tokuteiInput, otherInput].forEach(function (el) { el.addEventListener('input', render); });
   spouseInput.addEventListener('change', render);
+
+  // 他のツールから年収などを引き継ぐ（例: ?income=5000000&social=750000&spouse=1&from=gensen）
+  (function prefill() {
+    var q = new URLSearchParams(location.search);
+    var used = false;
+    function num(key, el) {
+      var v = q.get(key);
+      if (v === null || !/^\d{1,9}$/.test(v)) return;
+      el.value = v; used = true;
+    }
+    num('income', incomeInput);
+    num('social', socialInput);
+    num('other', otherInput);
+    if (q.get('spouse') === '1') { spouseInput.checked = true; used = true; }
+    if (used) {
+      var note = document.getElementById('prefillNote');
+      if (note) note.hidden = false;
+    }
+  })();
   render();
 
   var WEB3FORMS_ACCESS_KEY = '4551c9fd-4327-4bd4-97e0-8b93d85fd077';
