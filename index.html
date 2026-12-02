@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ふるさと納税 上限額シミュレーター【令和8年・2026年】年収と家族構成から控除上限を計算</title>
-<meta name="description" content="年収と家族構成を入れるだけで、ふるさと納税で自己負担2,000円に収まる寄附額の上限（控除上限額）の目安が分かる無料ツール。令和8年分の基礎控除・給与所得控除の引き上げと、令和8年度からの住民税の特例控除の計算方法に対応。所得税・住民税の控除の内訳も表示します。年収150万〜1,200万円の早見表と、年収いくらから得かの目安つき。12月の駆け込み寄附の締切・ワンストップ特例の期限も解説。">
+<title>ふるさと納税 上限額シミュレーター【令和8年・2026年】年収・年金と家族構成から控除上限を計算</title>
+<meta name="description" content="年収（給与・年金）と家族構成を入れるだけで、ふるさと納税で自己負担2,000円に収まる寄附額の上限（控除上限額）の目安が分かる無料ツール。令和8年分の基礎控除・給与所得控除の引き上げと、令和8年度からの住民税の特例控除の計算方法に対応。所得税・住民税の控除の内訳も表示します。年収150万〜1,200万円の早見表と、年収いくらから得かの目安つき。12月の駆け込み寄附の締切・ワンストップ特例の期限も解説。">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://webtools-labs.com/furusato-nozei-keisan/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2370765779014113" crossorigin="anonymous"></script>
@@ -32,7 +32,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="webtools-labs">
 <meta property="og:title" content="ふるさと納税 上限額シミュレーター【令和8年】">
-<meta property="og:description" content="年収と家族構成を入れるだけで、ふるさと納税の控除上限額の目安が分かります。令和8年の税制改正に対応。">
+<meta property="og:description" content="年収と家族構成を入れるだけで、ふるさと納税の控除上限額の目安が分かります。年金受給者にも対応。令和8年の税制改正に対応。">
 <meta property="og:url" content="https://webtools-labs.com/furusato-nozei-keisan/">
 <meta property="og:image" content="https://webtools-labs.com/furusato-nozei-keisan/og-image.png">
 <meta property="og:locale" content="ja_JP">
@@ -98,6 +98,16 @@
       "@type": "Question",
       "name": "ふるさと納税は年収いくらから得になりますか？（最低年収の目安）",
       "acceptedAnswer": { "@type": "Answer", "text": "独身で社会保険料を年収の15%とした場合、年収約138万円を超えると上限額が自己負担の2,000円を上回り、年収約183万円で上限額は約1万円、年収200万円で約1.3万円になります。年収130万円以下では住民税の所得割がかからないため、ふるさと納税をしても控除はほとんど受けられません。アルバイトで社会保険に入っていない学生などは社会保険料の欄に実際の金額（0円など）を入れて計算してください。" }
+    },
+    {
+      "@type": "Question",
+      "name": "年金受給者もふるさと納税で得になりますか？上限額はいくらですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "住民税の所得割がかかっていれば得になります。65歳以上・年金のみ・単身で社会保険料を年金収入の10%とした場合、上限額の目安は年金収入200万円で約7,000円、300万円で約28,000円、400万円で約46,000円です。年金収入がおよそ170万円以下だと住民税の所得割がほとんどかからないため、自己負担2,000円を上回る分はほぼ戻りません。本ツールの「公的年金の収入」と年齢を入れると計算できます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "年金と給与の両方がある場合はどう計算しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "給与の年収と公的年金の収入の両方を入力してください。給与所得と年金の雑所得を合計した額から上限額を計算します。両方がある人に適用される所得金額調整控除（最大10万円）も自動で差し引きます。" }
     },
     {
       "@type": "Question",
@@ -329,7 +339,7 @@ footer.site-footer a { color: var(--accent); }
   <header class="masthead">
     <h1>ふるさと納税 上限額シミュレーター【令和8年】</h1>
     <p class="lede">年収（額面）と家族構成を入れるだけで、自己負担2,000円に収まるふるさと納税の上限額（控除上限額）の目安が分かります。所得税・住民税からいくら戻るかの内訳も表示します。</p>
-    <span class="updated-note">制度 最終確認日: 2026年11月9日（令和8年分の所得税・令和9年度の住民税。総務省の目安表の計算方法・地方税法の特例控除のルールにもとづく）</span>
+    <span class="updated-note">制度 最終確認日: 2026年12月2日（令和8年分の所得税・令和9年度の住民税。総務省の目安表の計算方法・地方税法の特例控除のルールにもとづく）</span>
     <p class="ad-disclosure" style="font-size:0.75rem;opacity:0.7;margin:0.5rem 0 0;">※当サイトはアフィリエイト広告（PR）を利用しています。</p>
   </header>
 
@@ -342,15 +352,29 @@ footer.site-footer a { color: var(--accent); }
     <p class="disclaimer" id="prefillNote" hidden style="margin-top:0">前のページで入力した金額を引き継ぎました。扶養親族やiDeCo・生命保険料控除などがあれば、下で追加・修正してください。</p>
     <div class="field-row">
       <div class="field">
-        <label for="income">年収（給与の額面・円）</label>
+        <label for="income">年収（給与の額面・円。年金だけの人は0）</label>
         <input type="number" id="income" min="0" step="10000" value="5000000">
       </div>
       <div class="field">
-        <label for="social">社会保険料（年間・円。空欄なら年収の15%で概算）</label>
+        <label for="social">社会保険料（年間・円。空欄なら給与の15%＋年金の10%で概算）</label>
         <input type="number" id="social" min="0" step="1000" placeholder="例: 750000">
       </div>
     </div>
+    <div class="field-row" id="pension-input">
+      <div class="field">
+        <label for="pension">公的年金の収入（年額・円。厚生年金・国民年金・企業年金など。なければ0）</label>
+        <input type="number" id="pension" min="0" step="10000" value="0">
+      </div>
+      <div class="field">
+        <label for="over65">年金を受け取る人の年齢（2026年12月31日時点）</label>
+        <select id="over65">
+          <option value="1">65歳以上（昭和37年1月1日以前生まれ）</option>
+          <option value="0">65歳未満</option>
+        </select>
+      </div>
+    </div>
     <label class="check-row"><input type="checkbox" id="spouse"><span>配偶者控除の対象になる配偶者がいる（配偶者の年収が136万円以下）</span></label>
+    <label class="check-row"><input type="checkbox" id="elderSpouse"><span>その配偶者が70歳以上（昭和32年1月1日以前生まれ）。配偶者が年金だけの65歳以上なら、年金収入172万円以下が配偶者控除の目安です</span></label>
     <div class="field-row">
       <div class="field">
         <label for="general">16〜18歳・23〜69歳の扶養親族（人）</label>
@@ -367,7 +391,7 @@ footer.site-footer a { color: var(--accent); }
         <input type="number" id="other" min="0" step="1000" value="0">
       </div>
     </div>
-    <p class="disclaimer" style="margin-top:0">16歳未満の子どもは扶養控除の対象外のため、人数に入れなくても上限額は変わりません。共働きで配偶者に収入がある場合は、配偶者のチェックを外してください。</p>
+    <p class="disclaimer" style="margin-top:0">16歳未満の子どもは扶養控除の対象外のため、人数に入れなくても上限額は変わりません。共働きで配偶者に収入がある場合は、配偶者のチェックを外してください。年金を受け取っている人は、「公的年金等の源泉徴収票」の「支払金額」を公的年金の収入に、「社会保険料の金額」（年金から天引きされた介護保険料など）と自分で納めた国民健康保険料などの合計を社会保険料に入れると、より正確になります。</p>
 
     <div class="summary-cards" id="summaryCards"></div>
     <div style="overflow-x:auto">
@@ -420,6 +444,28 @@ footer.site-footer a { color: var(--accent); }
       </table>
     </div>
     <p class="disclaimer">高校生は一般の扶養親族（16〜18歳）、大学生は19〜22歳の特定扶養親族として計算しています。中学生以下の子どもは上限額に影響しません。「—」は住民税の所得割がかからない、または少なすぎて、自己負担2,000円を超える控除が受けられない条件です。年収が約1,195万円を超える（合計所得金額が1,000万円を超える）と配偶者控除が受けられなくなるため、「夫婦」と「独身・共働き」の上限額が同じになります。</p>
+  </section>
+
+  <section id="nenkin">
+    <h2>年金受給者のふるさと納税 上限額の早見表（65歳以上・年金のみ・令和8年分）</h2>
+    <p>年金を受け取っている人も、住民税の所得割がかかっていればふるさと納税で税金が戻ります。年金は収入から「公的年金等控除」（65歳以上なら最低110万円）を引いた額が所得になり、そこに住民税がかかります。上の計算ツールで「公的年金の収入」と年齢を入れると、あなたの上限額を計算できます。給与と年金の両方がある人もそのまま入力できます（所得金額調整控除も自動で計算します）。</p>
+    <div class="ref-table" style="overflow-x:auto">
+      <table class="stack">
+        <thead><tr><th>年金収入（年額）</th><th class="num">単身</th><th class="num">配偶者あり（70歳未満）</th><th class="num">配偶者あり（70歳以上）</th></tr></thead>
+        <tbody>
+          <tr><td data-label="年金収入">150万円</td><td class="num nw" data-label="単身"><span>ほぼ0円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>ほぼ0円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>ほぼ0円</span></td></tr>
+          <tr><td data-label="年金収入">180万円</td><td class="num nw" data-label="単身"><span>3,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>ほぼ0円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>ほぼ0円</span></td></tr>
+          <tr><td data-label="年金収入">200万円</td><td class="num nw" data-label="単身"><span>7,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>ほぼ0円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>ほぼ0円</span></td></tr>
+          <tr><td data-label="年金収入">250万円</td><td class="num nw" data-label="単身"><span>18,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>9,000円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>7,000円</span></td></tr>
+          <tr><td data-label="年金収入">300万円</td><td class="num nw" data-label="単身"><span>28,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>20,000円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>18,000円</span></td></tr>
+          <tr><td data-label="年金収入">350万円</td><td class="num nw" data-label="単身"><span>38,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>30,000円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>28,000円</span></td></tr>
+          <tr><td data-label="年金収入">400万円</td><td class="num nw" data-label="単身"><span>46,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>37,000円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>35,000円</span></td></tr>
+          <tr><td data-label="年金収入">500万円</td><td class="num nw" data-label="単身"><span>67,000円</span></td><td class="num nw" data-label="配偶者あり（70歳未満）"><span>55,000円</span></td><td class="num nw" data-label="配偶者あり（70歳以上）"><span>54,000円</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaimer">本ツールと同じ計算方法で、65歳以上・年金のみ・社会保険料（介護保険料・国民健康保険料または後期高齢者医療保険料）を年金収入の10%として計算した目安です。「配偶者あり」は配偶者控除の対象になる配偶者がいる場合です。単身で年金収入がおよそ170万円以下だと住民税の所得割がほとんどかからないため、ふるさと納税をしても自己負担2,000円を上回る分はほぼ戻りません。医療費控除などで所得控除が多い人は、上限額が下がります。公的年金等控除の出典: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm" target="_blank" rel="noopener">国税庁 No.1600 公的年金等の課税関係</a>（2026年12月2日確認）。</p>
+    <p>年金受給者は確定申告をしなくてよい人が多いですが、寄附先が5自治体以内なら<strong>ワンストップ特例</strong>で申告なしで控除を受けられます。医療費控除などで確定申告をする場合は、ふるさと納税の寄附金控除も一緒に申告してください（ワンストップ特例は無効になります）。</p>
   </section>
 
   <section>
@@ -604,6 +650,14 @@ footer.site-footer a { color: var(--accent); }
       <p>独身で社会保険料を年収の15%とした場合、年収約138万円を超えると上限額が自己負担の2,000円を上回り、年収約183万円で上限額は約1万円、年収200万円で約1.3万円になります。年収130万円以下では住民税の所得割がかからないため、ふるさと納税をしても控除はほとんど受けられません。アルバイトで社会保険に入っていない学生などは社会保険料の欄に実際の金額（0円など）を入れて計算してください。</p>
     </details>
     <details class="faq-item">
+      <summary>年金受給者もふるさと納税で得になりますか？上限額はいくらですか？</summary>
+      <p>住民税の所得割がかかっていれば得になります。65歳以上・年金のみ・単身で社会保険料を年金収入の10%とした場合、上限額の目安は年金収入200万円で約7,000円、300万円で約28,000円、400万円で約46,000円です。年金収入がおよそ170万円以下だと住民税の所得割がほとんどかからないため、自己負担2,000円を上回る分はほぼ戻りません。本ツールの「公的年金の収入」と年齢を入れると計算できます。</p>
+    </details>
+    <details class="faq-item">
+      <summary>年金と給与の両方がある場合はどう計算しますか？</summary>
+      <p>給与の年収と公的年金の収入の両方を入力してください。給与所得と年金の雑所得を合計した額から上限額を計算します。両方がある人に適用される所得金額調整控除（最大10万円）も自動で差し引きます。</p>
+    </details>
+    <details class="faq-item">
       <summary>生命保険料控除があると上限額はどうなりますか？</summary>
       <p>上限額は住民税の所得割で決まるため、生命保険料控除があると少し下がります。本ツールでは「その他の所得控除」に住民税の生命保険料控除額（最大7万円）を入れてください。年収500万円・独身の場合、住民税の生命保険料控除が7万円あると、上限額の目安は約57,000円から約55,000円に下がります。控除額は<a href="https://webtools-labs.com/seimei-hoken-koujo-keisan/">生命保険料控除 計算ツール</a>で計算できます。</p>
     </details>
@@ -719,6 +773,31 @@ footer.site-footer a { color: var(--accent); }
   // 調整控除の人的控除差（配偶者控除）
   function spouseDiff(total) { return total <= 9000000 ? 50000 : total <= 9500000 ? 40000 : total <= 10000000 ? 20000 : 0; }
 
+  // 公的年金等控除（国税庁 No.1600 速算表・令和2年分以後）。otherTotal＝年金以外の合計所得金額
+  function pensionDeduction(pension, over65, otherTotal) {
+    var d;
+    if (over65) {
+      if (pension < 3300000) d = 1100000;
+      else if (pension < 4100000) d = pension * 0.25 + 275000;
+      else if (pension < 7700000) d = pension * 0.15 + 685000;
+      else if (pension < 10000000) d = pension * 0.05 + 1455000;
+      else d = 1955000;
+    } else {
+      if (pension < 1300000) d = 600000;
+      else if (pension < 4100000) d = pension * 0.25 + 275000;
+      else if (pension < 7700000) d = pension * 0.15 + 685000;
+      else if (pension < 10000000) d = pension * 0.05 + 1455000;
+      else d = 1955000;
+    }
+    if (otherTotal > 20000000) d -= 200000;
+    else if (otherTotal > 10000000) d -= 100000;
+    return Math.round(d);
+  }
+  // 老人配偶者控除（配偶者が70歳以上）
+  function elderSpouseIT(total) { return total <= 9000000 ? 480000 : total <= 9500000 ? 320000 : total <= 10000000 ? 160000 : 0; }
+  function elderSpouseRT(total) { return total <= 9000000 ? 380000 : total <= 9500000 ? 260000 : total <= 10000000 ? 130000 : 0; }
+  function elderSpouseDiff(total) { return total <= 9000000 ? 100000 : total <= 9500000 ? 60000 : total <= 10000000 ? 30000 : 0; }
+
   function marginalRate(t) {
     if (t <= 1950000) return 0.05;
     if (t <= 3300000) return 0.10;
@@ -729,15 +808,22 @@ footer.site-footer a { color: var(--accent); }
     return 0.45;
   }
 
-  // p: { income, spouse(bool), general(16〜18歳・23〜69歳の扶養人数), tokutei(19〜22歳), social(社会保険料), other(その他の所得控除) }
+  // p: { income, pension(公的年金の収入), over65(bool), spouse(bool), elderSpouse(bool), general(16〜18歳・23〜69歳の扶養人数), tokutei(19〜22歳), social(社会保険料), other(その他の所得控除) }
   return function calc(p) {
-    var total = Math.max(0, p.income - salaryDeduction(p.income)); // 給与所得＝合計所得金額とみなす
-    if (p.income <= 0) total = 0;
-    var dIT = p.social + p.other + basicIT(total) + (p.spouse ? spouseIT(total) : 0) + p.general * 380000 + p.tokutei * 630000;
-    var dRT = p.social + p.other + basicRT(total) + (p.spouse ? spouseRT(total) : 0) + p.general * 330000 + p.tokutei * 450000;
+    var pension = p.pension || 0;
+    var salaryIncome = p.income > 0 ? Math.max(0, p.income - salaryDeduction(p.income)) : 0; // 給与所得
+    var pensionIncome = pension > 0 ? Math.max(0, pension - pensionDeduction(pension, p.over65, salaryIncome)) : 0; // 公的年金等に係る雑所得
+    // 所得金額調整控除（給与所得と年金の雑所得の両方がある場合。それぞれ10万円が限度、合計から10万円を引く）
+    var incomeAdj = (salaryIncome > 0 && pensionIncome > 0) ? Math.max(0, Math.min(salaryIncome, 100000) + Math.min(pensionIncome, 100000) - 100000) : 0;
+    var total = Math.max(0, salaryIncome - incomeAdj) + pensionIncome; // 合計所得金額
+    var spIT = p.spouse ? (p.elderSpouse ? elderSpouseIT(total) : spouseIT(total)) : 0;
+    var spRT = p.spouse ? (p.elderSpouse ? elderSpouseRT(total) : spouseRT(total)) : 0;
+    var spDiff = p.spouse ? (p.elderSpouse ? elderSpouseDiff(total) : spouseDiff(total)) : 0;
+    var dIT = p.social + p.other + basicIT(total) + spIT + p.general * 380000 + p.tokutei * 630000;
+    var dRT = p.social + p.other + basicRT(total) + spRT + p.general * 330000 + p.tokutei * 450000;
     var taxableIT = Math.floor(Math.max(0, total - dIT) / 1000) * 1000;
     var taxableRT = Math.floor(Math.max(0, total - dRT) / 1000) * 1000;
-    var diff = 50000 + (p.spouse ? spouseDiff(total) : 0) + p.general * 50000 + p.tokutei * 180000; // 人的控除差の合計
+    var diff = 50000 + spDiff + p.general * 50000 + p.tokutei * 180000; // 人的控除差の合計
     // 特例控除の割合を決める基準額＝課税総所得金額−人的控除差の合計−（所得税の基礎控除額−48万円）（令和8年度以降の地方税法）
     var rateBase = taxableRT - diff - Math.max(0, basicIT(total) - 480000);
     var rate = rateBase >= 0 ? marginalRate(rateBase) : 0;
@@ -750,7 +836,7 @@ footer.site-footer a { color: var(--accent); }
     }
     var shotokuwariAdj = Math.max(0, shotokuwari - adj);
     var limit = shotokuwariAdj > 0 ? shotokuwariAdj * 0.2 / (0.9 - rate * 1.021) + 2000 : 0;
-    return { total: total, rateBase: rateBase, taxableIT: taxableIT, taxableRT: taxableRT, rate: rate, shotokuwari: shotokuwariAdj, limit: limit };
+    return { total: total, salaryIncome: salaryIncome, pensionIncome: pensionIncome, rateBase: rateBase, taxableIT: taxableIT, taxableRT: taxableRT, rate: rate, shotokuwari: shotokuwariAdj, limit: limit };
   };
 };
   var calc = makeCalc('R8');
@@ -758,6 +844,9 @@ footer.site-footer a { color: var(--accent); }
   var incomeInput = document.getElementById('income');
   var socialInput = document.getElementById('social');
   var spouseInput = document.getElementById('spouse');
+  var pensionInput = document.getElementById('pension');
+  var over65Input = document.getElementById('over65');
+  var elderSpouseInput = document.getElementById('elderSpouse');
   var generalInput = document.getElementById('general');
   var tokuteiInput = document.getElementById('tokutei');
   var otherInput = document.getElementById('other');
@@ -779,8 +868,10 @@ footer.site-footer a { color: var(--accent); }
 
   function render() {
     var income = num(incomeInput);
-    var social = socialInput.value === '' ? Math.round(income * 0.15) : num(socialInput);
-    var r = calc({ income: income, spouse: spouseInput.checked, general: num(generalInput), tokutei: num(tokuteiInput), social: social, other: num(otherInput) });
+    var pension = num(pensionInput);
+    // 社会保険料が空欄なら、給与は15%、年金は10%（介護保険料・国保または後期高齢者医療保険料の目安）で概算
+    var social = socialInput.value === '' ? Math.round(income * 0.15 + pension * 0.10) : num(socialInput);
+    var r = calc({ income: income, pension: pension, over65: over65Input.value === '1', elderSpouse: elderSpouseInput.checked, spouse: spouseInput.checked, general: num(generalInput), tokutei: num(tokuteiInput), social: social, other: num(otherInput) });
     var limit = floor1000(r.limit);
 
     if (limit <= 2000) {
@@ -810,8 +901,8 @@ footer.site-footer a { color: var(--accent); }
     setShareLinks(shareText, 'https://webtools-labs.com/furusato-nozei-keisan/');
   }
 
-  [incomeInput, socialInput, generalInput, tokuteiInput, otherInput].forEach(function (el) { el.addEventListener('input', render); });
-  spouseInput.addEventListener('change', render);
+  [incomeInput, pensionInput, socialInput, generalInput, tokuteiInput, otherInput].forEach(function (el) { el.addEventListener('input', render); });
+  [spouseInput, over65Input, elderSpouseInput].forEach(function (el) { el.addEventListener('change', render); });
 
   // 他のツールから年収などを引き継ぐ（例: ?income=5000000&social=750000&spouse=1&from=gensen）
   (function prefill() {
@@ -825,6 +916,9 @@ footer.site-footer a { color: var(--accent); }
     num('income', incomeInput);
     num('social', socialInput);
     num('other', otherInput);
+    num('pension', pensionInput);
+    if (q.get('age65') === '1') { over65Input.value = '1'; used = true; }
+    if (q.get('age65') === '0') { over65Input.value = '0'; used = true; }
     if (q.get('spouse') === '1') { spouseInput.checked = true; used = true; }
     if (used) {
       var note = document.getElementById('prefillNote');
