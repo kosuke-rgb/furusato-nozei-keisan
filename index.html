@@ -409,9 +409,9 @@ footer.site-footer a { color: var(--accent); }
     </div>
   </section>
 
-  <div class="pr-box">
+  <div class="pr-box" id="prBox">
     <span class="pr-label">PR</span>
-    <p class="pr-lede">上限額が分かったら、あとはお礼の品を選んで寄附するだけです。楽天ふるさと納税なら、いつもの楽天市場と同じようにお礼の品を探せて、寄附の申し込みから決済までまとめて済ませられます。ワンストップ特例の申請書もオンラインで手続きできます。Pontaポイントを使ったり貯めたりしたい人は、au PAY ふるさと納税も選べます。</p>
+    <p class="pr-lede" id="prLede"><strong>2026年分の寄附は12月31日までに決済が完了した分までです。</strong>上限額が分かったら、あとはお礼の品を選んで寄附するだけです。年収がまだ確定していない人は、上限額の9割くらいまでにしておくと安心です。ワンストップ特例を使う人は、申請書が2027年1月10日必着です。</p>
     <div class="pr-banner">
       <a href="https://a.r10.to/hg49bK" target="_blank" rel="nofollow noopener" class="pr-cta">楽天ふるさと納税でお礼の品を探す</a>
       <a href="https://px.a8.net/svt/ejp?a8mat=4BILSV+CY6GZM+54OC+5YJRM" rel="nofollow" class="pr-cta" style="margin-left:0.6rem;">au PAY ふるさと納税でお礼の品を探す</a>
@@ -859,6 +859,8 @@ footer.site-footer a { color: var(--accent); }
   var shareLine = document.getElementById('shareLine');
   var shareFb = document.getElementById('shareFb');
   var shareHatena = document.getElementById('shareHatena');
+  var prBox = document.getElementById('prBox');
+  var prLede = document.getElementById('prLede');
 
   function setShareLinks(text, url) {
     shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
@@ -881,6 +883,7 @@ footer.site-footer a { color: var(--accent); }
       summaryCards.innerHTML = '<div class="summary-card"><div class="label">上限額の目安</div><div class="value">ほぼ0円</div><div class="sub">住民税の所得割がかからない（またはごく少ない）ため、ふるさと納税をしても税金はほとんど戻りません</div></div>';
       resultBody.innerHTML = '<tr><td>住民税の所得割額（調整控除後）</td><td class="num">' + yen(r.shotokuwari) + '</td></tr>';
       setShareLinks('ふるさと納税の上限額を計算してみました\n\nふるさと納税 上限額シミュレーター', 'https://webtools-labs.com/furusato-nozei-keisan/');
+      if (prBox) prBox.style.display = 'none';
       return;
     }
     var base = limit - 2000;
@@ -900,6 +903,8 @@ footer.site-footer a { color: var(--accent); }
       '<tr><td>自己負担</td><td class="num">2,000円</td></tr>' +
       '<tr class="total"><td>寄附額の合計</td><td class="num">' + yen(limit) + '</td></tr>';
 
+    if (prBox) prBox.style.display = '';
+    if (prLede) prLede.innerHTML = '<strong>あなたの上限額の目安は約' + yen(limit) + 'です。</strong>2026年分の寄附は<strong>12月31日までに決済が完了した分</strong>までです。年収がまだ確定していない人は、少し余裕をもって<strong>約' + yen(Math.floor(limit * 0.9 / 1000) * 1000) + 'くらいまで</strong>が安心です。ワンストップ特例を使う人は、申請書が2027年1月10日必着です。';
     var shareText = 'ふるさと納税の上限額を計算したら、約' + yen(limit) + 'でした（自己負担2,000円）\n\nふるさと納税 上限額シミュレーター';
     setShareLinks(shareText, 'https://webtools-labs.com/furusato-nozei-keisan/');
   }
